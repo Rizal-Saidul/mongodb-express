@@ -1,14 +1,14 @@
 import mongoose, { Types } from "mongoose";
 
-const { schema } = mongoose;
+const { Schema } = mongoose;
 
-const schemaUsers = new schema({
+const schemaUsers = new Schema({
     name: {type : String, required: true, trim : true, maxlength: 50 },
     birth : {type: Date, default: Date.now },
     gender: {type: Boolean, default: true},
-    class: {type: Number, default: 1},
-    addres: {type: String, default: "indonesia"}
-}, { Timestamp: true })
+    clas: {type: Number, default: 1},
+    address: {type: String, default: "indonesia"}
+}, { timestamps: true })
 
 const Users = mongoose.model("Users", schemaUsers)
 export default Users
